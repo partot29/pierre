@@ -1,0 +1,123 @@
+:root {
+    --primary: #007AFF;
+    --dark: #1d1d1f;
+    --light: #f5f5f7;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--white);
+    color: var(--dark);
+    margin: 0;
+}
+
+.simple-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    border-bottom: 1px solid #eee;
+}
+
+.back-btn {
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 500;
+}
+
+.logo {
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.checkout-container {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 4rem;
+    max-width: 1100px;
+    margin: 4rem auto;
+    padding: 0 2rem;
+}
+
+h2 { font-size: 2rem; margin-bottom: 2rem; }
+
+/* Styling Form */
+.form-group { margin-bottom: 1.5rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; color: #666; }
+
+input, select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #d2d2d7;
+    border-radius: 12px;
+    font-size: 1rem;
+    outline: none;
+    transition: border 0.3s;
+}
+
+input:focus { border-color: var(--primary); }
+
+.btn-pay {
+    width: 100%;
+    padding: 1rem;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: opacity 0.3s;
+}
+
+.btn-pay:hover { opacity: 0.9; }
+
+/* Order Summary (Glassmorphism) */
+.summary-card {
+    background: var(--light);
+    padding: 2rem;
+    border-radius: 24px;
+    position: sticky;
+    top: 100px;
+}
+
+.product-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.product-item h4 { margin: 0; }
+.product-item p { margin: 0; font-size: 0.85rem; color: #666; }
+
+.price-details .row {
+    display: flex;
+    justify-content: space-between;
+    margin: 1rem 0;
+}
+
+.total {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-top: 1.5rem !important;
+}
+
+.free { color: #28a745; font-weight: 600; }
+
+.secure-badge {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: #888;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+    .checkout-container { grid-template-columns: 1fr; }
+    .order-summary { order: -1; }
+}

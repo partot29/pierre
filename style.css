@@ -1,0 +1,348 @@
+/* Root Variables */
+:root {
+    --primary: #007AFF; /* Biru Elektrik */
+    --dark: #1d1d1f;
+    --light: #f5f5f7;
+    --white: #ffffff;
+    --glass: rgba(255, 255, 255, 0.7);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--light);
+    color: var(--dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Navbar & Glassmorphism */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 1rem 0;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--dark);
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.search-box input {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+    outline: none;
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 80vh;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.badge {
+    color: var(--primary);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin: 1rem 0;
+    line-height: 1.1;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 2rem;
+    max-width: 500px;
+}
+
+.price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+}
+
+.btn-primary {
+    padding: 1rem 2.5rem;
+    background: var(--dark);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary:hover {
+    background: var(--primary);
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   HANYA BAGIAN INI YANG DIGANTI DI STYLE.CSS
+   ========================================= */
+
+/* CONTAINER MOCKUP UTAMA */
+.phone-mockup {
+    width: 320px; /* Sedikit disesuaikan untuk proporsi terbaik */
+    height: 640px;
+    /* Gradien untuk warna fisik body handphone (Deep Space Gray) */
+    background: linear-gradient(145deg, #1e1e1e, #111111);
+    border-radius: 48px; /* Sudut melengkung premium ala flagship */
+    
+    /* Bingkai luar (Bezel fisik) */
+    border: 4px solid #333; 
+    
+    /* Bayangan ganda: Bayangan jatuh (drop shadow) & Pencahayaan tepi (ambient light) */
+    box-shadow: 
+        0 25px 50px -12px rgba(0,0,0,0.7), /* Bayangan bawah lembut */
+        inset 0 2px 3px rgba(255,255,255,0.1), /* Highlight cahaya di tepi atas */
+        inset 0 -2px 5px rgba(0,0,0,0.5); /* Bayangan di tepi bawah */
+    
+    position: relative;
+    overflow: hidden; /* Memastikan konten layar tidak keluar sudut */
+    transition: transform 0.5s ease; /* Transisi untuk efek hover */
+}
+
+/* Efek Hover: Handphone sedikit terangkat dan miring secara halus */
+.hero:hover .phone-mockup {
+    transform: translateY(-10px) rotateX(2deg) rotateY(-2deg);
+}
+
+/* LAYAR (Pseudo-element ::before) */
+/* Bagian ini mensimulasikan layar OLED yang menyala dengan gradien warna premium */
+.phone-mockup::before {
+    content: '';
+    position: absolute;
+    top: 10px; /* Bezel layar atas */
+    left: 10px; /* Bezel layar samping */
+    right: 10px;
+    bottom: 10px;
+    background: #000; /* Warna dasar layar mati */
+    border-radius: 40px;
+    
+    /* Gradien Menyala (Screen Wallpaper Effect) */
+    background-image: 
+        linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 40%), /* Bayangan atas */
+        radial-gradient(circle at 80% 20%, #4f46e5 0%, transparent 50%), /* Cahaya Biru Elektrik */
+        radial-gradient(circle at 10% 80%, #9333ea 0%, transparent 50%); /* Cahaya Ungu */
+    
+    background-size: 200% 200%;
+    animation: gradientShift 8s ease infinite; /* Animasi cahaya layar bergerak */
+    z-index: 1;
+    border: 1px solid rgba(255,255,255,0.05); /* Tepi layar tipis */
+}
+
+/* DETAIL FISIK TINGKAT LANJUT (Pseudo-element ::after) */
+/* Bagian ini mensimulasikan Notch/Dynamic Island dan Reflective Gloss */
+.phone-mockup::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    
+    /* 1. Dynamic Island (Kamera & Sensor) */
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 25px;
+    background: #000;
+    border-radius: 15px;
+    
+    /* 2. Refleksi Cahaya Kaca (Glossy Overlay) */
+    /* Menggunakan box-shadow inset untuk mensimulasikan kilauan kaca di pojok layar */
+    box-shadow: 
+        inset -10px -10px 50px rgba(255,255,255,0.03),
+        inset 10px 10px 50px rgba(0,0,0,0.3);
+}
+
+/* Tombol Fisik Samping (Volume) */
+.phone-mockup-buttons {
+    position: absolute;
+    left: -6px; /* Sedikit menonjol keluar bingkai */
+    top: 120px;
+    width: 3px;
+    height: 60px;
+    background: #222;
+    border-radius: 3px 0 0 3px;
+    box-shadow: inset 1px 0 1px rgba(255,255,255,0.1);
+}
+/* Tombol Volume bawah menggunakan markup yang sama dengan ::after di HTML (opsional) */
+
+/* ANIMASI CSS: Membuat cahaya di layar bergerak perlahan */
+@keyframes gradientShift {
+    0% { background-position: 10% 10%; }
+    50% { background-position: 90% 90%; }
+    100% { background-position: 10% 10%; }
+}
+
+/* ========================================= */
+}
+
+/* Tables */
+.specs { padding: 5rem 2rem; max-width: 900px; margin: 0 auto; }
+.section-title { text-align: center; margin-bottom: 3rem; font-size: 2.5rem; }
+
+.specs-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.specs-table th, .specs-table td {
+    padding: 1.5rem;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.specs-table th { background: #fafafa; color: var(--primary); }
+
+/* CS Center Cards */
+.cs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto 5rem;
+    padding: 0 2rem;
+}
+
+.cs-card {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.cs-card:hover {
+    transform: scale(1.05);
+    background: var(--white);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.btn-secondary {
+    margin-top: 1rem;
+    padding: 0.6rem 1.5rem;
+    border: 1px solid var(--primary);
+    background: transparent;
+    color: var(--primary);
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: white;
+    margin: 15% auto;
+    padding: 2.5rem;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 20px;
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px; top: 15px;
+    font-size: 28px; cursor: pointer;
+}
+
+/* Footer */
+footer { background: var(--dark); color: white; padding: 4rem 2rem 1rem; }
+.footer-content {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem;
+}
+.footer-section ul { list-style: none; margin-top: 1rem; }
+.footer-section a { color: #aaa; text-decoration: none; }
+.footer-bottom {
+    text-align: center; margin-top: 4rem; padding-top: 1rem;
+    border-top: 1px solid #333; font-size: 0.8rem; color: #777;
+}
+
+/* Scroll Reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+    .hero { flex-direction: column; text-align: center; padding-top: 4rem; }
+    .hero h1 { font-size: 2.5rem; }
+    .nav-links { display: none; } /* Mobile Menu simple hide */
+}
